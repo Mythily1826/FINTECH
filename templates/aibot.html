@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Bot – Budget Helper</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("https://blog.formilla.com/wp-content/uploads/2021/01/chat-bot-vector-ai-graphic-e1609975066435.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            backdrop-filter: brightness(0.8);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            background: rgba(0, 0, 0, 0.89);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        form {
+            background-color: rgba(0, 0, 0, 0.947);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(9, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 1rem;
+            margin-left: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00c9a7;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #00b393;
+        }
+
+        p {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #444;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        a:hover {
+            background-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h2>🤖 Budget Assistant</h2>
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Ask me about saving or investing" required>
+        <button type="submit">Ask</button>
+    </form>
+
+    {% if reply %}
+        <p><strong>Bot:</strong> {{ reply }}</p>
+    {% endif %}
+
+    <a href="http://127.0.0.1:5500/templates/index.html">🏠 Back to Home</a>
+</body>
+</html>
+

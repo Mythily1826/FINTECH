@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Planner - FinSpark</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Monthly Budget Planner</h1>
+      <p>Plan your income and expenses wisely 💸</p>
+    </header>
+
+    <section>
+      <label for="income">Monthly Income (₹):</label>
+      <input type="number" id="income" placeholder="e.g. 15000" />
+
+      <h2>Expenses</h2>
+      <div id="expenses">
+        <div class="expense">
+          <input type="text" placeholder="Category (e.g., Rent)" class="category" />
+          <input type="number" placeholder="Amount (₹)" class="amount" />
+        </div>
+      </div>
+
+      <button onclick="addExpense()">+ Add Expense</button>
+      <button onclick="calculateBudget()">Calculate</button>
+
+      <div id="result" style="margin-top: 20px;"></div>
+    </section>
+  </div>
+
+  <script>
+    function addExpense() {
+      const expenses = document.getElementById('expenses');
+      const newExpense = document.createElement('div');
+      newExpense.classList.add('expense');
+      newExpense.innerHTML = `
+        <input type="text" placeholder="Category" class="category" />
+        <input type="number" placeholder="Amount" class="amount" />
+      `;
+      expenses.appendChild(newExpense);
+    }
+
+    function calculateBudget() {
+      const income = parseFloat(document.getElementById('income').value);
+      const amounts = document.querySelectorAll('.amount');
+      let totalExpenses = 0;
+
+      amounts.forEach(input => {
+        totalExpenses += parseFloat(input.value) || 0;
+      });
+
+      const balance = income - totalExpenses;
+      const resultDiv = document.getElementById('result');
+
+      resultDiv.innerHTML = `
+        <p><strong>Total Income:</strong> ₹${income}</p>
+        <p><strong>Total Expenses:</strong> ₹${totalExpenses}</p>
+        <p><strong>Remaining Balance:</strong> ₹${balance}</p>
+      `;
+
+      resultDiv.style.color = balance < 0 ? 'red' : 'green';
+    }
+  </script>
+</body>
+</html>

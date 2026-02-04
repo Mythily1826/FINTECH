@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Expense History</title></head>
+<body>
+    <h2>Previous Budget Records</h2>
+    <a href="http://127.0.0.1:5500/templates/index.html">🏠 Back to Home</a> | <a href="/export">📥 Export CSV</a>
+    <hr>
+    {% for record in records %}
+        <div style="margin-bottom: 20px;">
+            <strong>{{ record.datetime }}</strong><br>
+            💰 Budget: ₹{{ record.budget }}<br>
+            💸 Total Spent: ₹{{ record.total_spent }}<br>
+            <ul>
+                {% for e in record.expenses %}
+                    <li>{{ e.timestamp }} | {{ e.category }} - ₹{{ e.amount }} ({{ e.note }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+</body>
+</html>

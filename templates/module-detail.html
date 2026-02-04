@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Module Details</title>
+
+  <!-- ✅ Embedded CSS -->
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('bud2.jpg') no-repeat center center fixed; 
+      background-size: cover;
+      color: #333;
+    }
+
+    #module-content {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    h2, h3, h4 {
+      color: #2b3d5b;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: calc(50% - 12px);
+      padding: 10px;
+      margin: 8px 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 10px 6px 0 0;
+      background-color: #3E54AC;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #2e409f;
+    }
+
+    .expense {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    #result {
+      font-size: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #ccc;
+    }
+
+    /* Floating Coin Animation */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .coin {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float 10s linear infinite;
+    }
+
+    .coin:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .coin:nth-child(2) { left: 40%; animation-delay: 2s; }
+    .coin:nth-child(3) { left: 70%; animation-delay: 4s; }
+    .coin:nth-child(4) { left: 90%; animation-delay: 6s; }
+
+    @keyframes float {
+      0% { top: 100%; transform: scale(0.5); }
+      100% { top: -10%; transform: scale(1.2); }
+    }
+
+    @media (max-width: 600px) {
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+      }
+      .expense {
+        flex-direction: column;
+      }
+      button {
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Animated Coin Background -->
+  <div class="animated-bg">
+    <div class="coin"></div>
+    <div class="coin"></div>
+    <div class="coin"></div>
+    <div class="coin"></div>
+  </div>
+
+  <!-- 📚 Module Content -->
+  <div id="module-content">
+    <!-- Content gets injected by JS -->
+  </div>
+
+  <!-- ✅ JS Logic -->
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const module = urlParams.get("module");
+    const contentDiv = document.getElementById("module-content");
+
+    switch (module) {
+      case "budgeting":
+        contentDiv.innerHTML = `
+          <h2>Budgeting Basics</h2>
+          <p>Learn about needs vs wants, tracking expenses, and managing your monthly spending.</p>
+
+          <h3>🧮 Try Our Budget Tracker!</h3>
+          <label for="income">Monthly Income (₹):</label>
+          <input type="number" id="income" placeholder="e.g. 15000" />
+
+          <h4>Expenses</h4>
+          <div id="expenses">
+            <div class="expense">
+              <input type="text" placeholder="Category (e.g., Rent)" class="category" />
+              <input type="number" placeholder="Amount (₹)" class="amount" />
+            </div>
+          </div>
+
+          <button onclick="addExpense()">+ Add Expense</button>
+          <button onclick="calculateBudget()">Calculate</button>
+
+          <div id="result" style="margin-top: 20px;"></div>
+        `;
+        break;
+
+      case "saving":
+        contentDiv.innerHTML = "<h2>Saving Strategies</h2><p>Understand goal-based savings, emergency funds, and automation.</p>";
+        break;
+
+      case "investing":
+        contentDiv.innerHTML = "<h2>Investing 101</h2><p>Learn about mutual funds, stocks, compounding, and building long-term wealth.</p>";
+        break;
+
+      case "credit":
+        contentDiv.innerHTML = "<h2>Credit & Debt</h2><p>Understand how credit works, managing loans, and avoiding debt traps.</p>";
+        break;
+
+      default:
+        contentDiv.innerHTML = "<p>Please select a valid module.</p>";
+    }
+
+    // Tracker Functions
+    function addExpense() {
+      const expenses = document.getElementById('expenses');
+      const newExpense = document.createElement('div');
+      newExpense.classList.add('expense');
+      newExpense.innerHTML = `
+        <input type="text" placeholder="Category" class="category" />
+        <input type="number" placeholder="Amount (₹)" class="amount" />
+      `;
+      expenses.appendChild(newExpense);
+    }
+
+    function calculateBudget() {
+      const income = parseFloat(document.getElementById('income')?.value);
+      const amounts = document.querySelectorAll('.amount');
+      let totalExpenses = 0;
+
+      amounts.forEach(input => {
+        totalExpenses += parseFloat(input.value) || 0;
+      });
+
+      const balance = income - totalExpenses;
+      const resultDiv = document.getElementById('result');
+
+      resultDiv.innerHTML = `
+        <p><strong>Total Income:</strong> ₹${income}</p>
+        <p><strong>Total Expenses:</strong> ₹${totalExpenses}</p>
+        <p><strong>Remaining Balance:</strong> ₹${balance}</p>
+      `;
+
+      resultDiv.style.color = balance < 0 ? 'red' : 'green';
+    }
+
+    window.addExpense = addExpense;
+    window.calculateBudget = calculateBudget;
+  </script>
+</body>
+</html>
+

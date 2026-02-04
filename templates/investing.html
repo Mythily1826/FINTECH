@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Learning</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stock-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stock-info {
+            margin: 15px 0;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .options {
+            margin: 10px 0;
+        }
+
+        .option {
+            padding: 10px;
+            margin: 5px 0;
+            background: #e9ecef;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #dee2e6;
+        }
+
+        button {
+            background: #1a2a6c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #b21f1f;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Stock Market Learning Hub 📈</h1>
+        <p>Learn about popular stocks and test your knowledge</p>
+    </div>
+    <div class="container">
+    <section class="info-section">
+        <h2>Understanding the Stock Market</h2>
+        <p>The stock market is a marketplace where shares of publicly traded companies are bought and sold. When you buy a stock, you're purchasing partial ownership in a company, making you a shareholder.</p>
+        
+        <div class="stock-grid">
+            <div class="stock-type">
+                <h3>Long-Term Investing</h3>
+                <p><strong>Time Horizon:</strong> 5+ years</p>
+                <p><strong>Strategy:</strong> Buy and hold quality companies</p>
+                <ul>
+                    <li>Focus on fundamentals</li>
+                    <li>Less affected by market volatility</li>
+                    <li>Benefits from compound growth</li>
+                    <li>Lower transaction costs</li>
+                </ul>
+            </div>
+            
+            <div class="stock-type">
+                <h3>Short-Term Trading</h3>
+                <p><strong>Time Horizon:</strong> Days to months</p>
+                <p><strong>Strategy:</strong> Capitalize on price movements</p>
+                <ul>
+                    <li>Technical analysis focused</li>
+                    <li>Higher risk and potential returns</li>
+                    <li>Requires active management</li>
+                    <li>More transaction costs</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2>Key Stock Market Indicators</h2>
+        <div class="stock-grid">
+            <div class="stock-type">
+                <h3>Market Indices</h3>
+                <ul>
+                    <li>S&P 500: Tracks 500 largest US companies</li>
+                    <li>Dow Jones: 30 significant stocks</li>
+                    <li>NASDAQ: Tech-heavy index</li>
+                </ul>
+            </div>
+            <div class="stock-type">
+                <h3>Technical Indicators</h3>
+                <ul>
+                    <li>Moving Averages</li>
+                    <li>Volume Analysis</li>
+                    <li>Relative Strength Index (RSI)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2>Stock Performance Visualization</h2>
+        <div class="graph-container">
+            <div class="graph">
+                <div class="line"></div>
+            </div>
+        </div>
+        <p><strong>Key:</strong> The graph above shows a simplified representation of stock market movements. Real stock charts include more detailed information about price movements, volume, and various technical indicators.</p>
+    </section>
+
+    <h2>Top 10 Stocks to Watch</h2>
+    <div class="stock-grid" id="stockGrid"></div>
+
+    <div class="quiz-container">
+        <h2>Test Your Stock Market Knowledge</h2>
+        <div id="quiz"></div>
+        <button onclick="checkAnswers()">Submit Quiz</button>
+        <div id="score" class="result"></div>
+    </div>
+
+    <script>
+        // Stock data
+        const stocks = [
+            {
+                symbol: "AAPL",
+                name: "Apple Inc.",
+                description: "World's largest tech company, known for iPhone, Mac, and services.",
+                price: 175.43,
+                yearlyChange: "+27.8%",
+                dividendYield: "0.5%",
+                peRatio: 28.5
+            },
+            {
+                symbol: "MSFT",
+                name: "Microsoft Corporation",
+                description: "Leader in software, cloud computing, and AI technology.",
+                price: 332.58,
+                yearlyChange: "+35.2%",
+                dividendYield: "0.9%",
+                peRatio: 33.7
+            },
+            {
+                symbol: "GOOGL",
+                name: "Alphabet Inc.",
+                description: "Parent company of Google, YouTube, and other tech services.",
+                price: 125.30,
+                yearlyChange: "+45.6%",
+                dividendYield: "0%",
+                peRatio: 25.1
+            },
+            {
+                symbol: "AMZN",
+                name: "Amazon.com Inc.",
+                description: "E-commerce and cloud computing giant.",
+                price: 128.91,
+                yearlyChange: "+31.4%",
+                dividendYield: "0%",
+                peRatio: 66.2
+            },
+            {
+                symbol: "NVDA",
+                name: "NVIDIA Corporation",
+                description: "Leading AI and graphics processor manufacturer.",
+                price: 431.71,
+                yearlyChange: "+190.5%",
+                dividendYield: "0.04%",
+                peRatio: 112.3
+            },
+            {
+                symbol: "JPM",
+                name: "JPMorgan Chase",
+                description: "Largest U.S. bank by assets.",
+                price: 146.43,
+                yearlyChange: "+12.3%",
+                dividendYield: "2.8%",
+                peRatio: 10.8
+            },
+            {
+                symbol: "JNJ",
+                name: "Johnson & Johnson",
+                description: "Healthcare and pharmaceutical company.",
+                price: 162.39,
+                yearlyChange: "-3.2%",
+                dividendYield: "3.0%",
+                peRatio: 16.5
+            },
+            {
+                symbol: "WMT",
+                name: "Walmart Inc.",
+                description: "World's largest retailer.",
+                price: 157.18,
+                yearlyChange: "+11.7%",
+                dividendYield: "1.5%",
+                peRatio: 25.8
+            },
+            {
+                symbol: "PG",
+                name: "Procter & Gamble",
+                description: "Consumer goods corporation.",
+                price: 151.32,
+                yearlyChange: "+5.4%",
+                dividendYield: "2.4%",
+                peRatio: 24.7
+            },
+            {
+                symbol: "KO",
+                name: "Coca-Cola Company",
+                description: "World's largest beverage company.",
+                price: 58.32,
+                yearlyChange: "+1.2%",
+                dividendYield: "3.1%",
+                peRatio: 23.4
+            }
+        ];
+
+        // Quiz questions
+        const questions = [
+            {
+                question: "What is a stock?",
+                options: [
+                    "A type of bond",
+                    "A piece of ownership in a company",
+                    "A bank loan",
+                    "A government security"
+                ],
+                correct: 1
+            },
+            {
+                question: "What does P/E ratio mean?",
+                options: [
+                    "Price to Earnings ratio",
+                    "Profit to Expense ratio",
+                    "Payment to Equity ratio",
+                    "Performance to Efficiency ratio"
+                ],
+                correct: 0
+            },
+            {
+                question: "What is a dividend?",
+                options: [
+                    "A type of stock price",
+                    "A company's debt",
+                    "A payment made to shareholders",
+                    "A trading fee"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which sector is Apple (AAPL) primarily associated with?",
+                options: [
+                    "Healthcare",
+                    "Finance",
+                    "Technology",
+                    "Energy"
+                ],
+                correct: 2
+            },
+            {
+                question: "What does a high P/E ratio typically indicate?",
+                options: [
+                    "The company is undervalued",
+                    "The company is losing money",
+                    "Investors expect high growth",
+                    "The company has high debt"
+                ],
+                correct: 2
+            },
+            {
+                question: "What is market capitalization?",
+                options: [
+                    "Total company debt",
+                    "Total value of a company's shares",
+                    "Annual revenue",
+                    "Number of employees"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which company pays the highest dividend yield among the listed stocks?",
+                options: [
+                    "Apple",
+                    "Microsoft",
+                    "Coca-Cola",
+                    "NVIDIA"
+                ],
+                correct: 2
+            },
+            {
+                question: "What does a negative yearly change percentage mean?",
+                options: [
+                    "The company is bankrupt",
+                    "The stock price has fallen",
+                    "The company isn't paying dividends",
+                    "The company has no profits"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which company had the highest stock price growth in the past year?",
+                options: [
+                    "Apple",
+                    "Microsoft",
+                    "NVIDIA",
+                    "Amazon"
+                ],
+                correct: 2
+            },
+            {
+                question: "What type of companies typically pay higher dividends?",
+                options: [
+                    "New tech startups",
+                    "Mature, stable companies",
+                    "Companies with losses",
+                    "Small cap companies"
+                ],
+                correct: 1
+            },
+            {
+                question: "What is a blue-chip stock?",
+                options: [
+                    "A new company's stock",
+                    "A penny stock",
+                    "A well-established, stable company's stock",
+                    "A tech company stock"
+                ],
+                correct: 2
+            },
+            {
+                question: "Why do some companies not pay dividends?",
+                options: [
+                    "They are not profitable",
+                    "They reinvest profits for growth",
+                    "It's illegal",
+                    "They are too small"
+                ],
+                correct: 1
+            },
+            {
+                question: "What sector does JPMorgan Chase represent?",
+                options: [
+                    "Technology",
+                    "Healthcare",
+                    "Financial",
+                    "Retail"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which stock would be considered more volatile?",
+                options: [
+                    "Johnson & Johnson",
+                    "NVIDIA",
+                    "Coca-Cola",
+                    "Procter & Gamble"
+                ],
+                correct: 1
+            },
+            {
+                question: "What does a low P/E ratio typically suggest?",
+                options: [
+                    "The stock is overvalued",
+                    "The company is growing fast",
+                    "The stock might be undervalued",
+                    "The company is losing money"
+                ],
+                correct: 2
+            }
+        ];
+
+        // Create stock cards and graphs
+        function createStockDisplay() {
+            const stockGrid = document.getElementById('stockGrid');
+            
+            stocks.forEach(stock => {
+                const card = document.createElement('div');
+                card.className = 'stock-card';
+                
+                // Create price history data (simulated)
+                const days = 180;
+                const prices = Array.from({length: days}, (_, i) => {
+                    const basePrice = stock.price;
+                    const volatility = 0.02;
+                    const trend = parseFloat(stock.yearlyChange) / 100 / 365;
+                    return basePrice * (1 + trend * i + (Math.random() - 0.5) * volatility);
+                });
+
+                // Create graph
+                const graphDiv = document.createElement('div');
+                graphDiv.id = `graph-${stock.symbol}`;
+                
+                Plotly.newPlot(graphDiv, [{
+                    y: prices,
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: stock.symbol,
+                    line: {color: '#1a2a6c'}
+                }], {
+                    title: stock.symbol,
+                    height: 200,
+                    margin: {t: 30, r: 20, l: 40, b: 30}
+                });
+
+                card.innerHTML = `
+                    <h3>${stock.name} (${stock.symbol})</h3>
+                    <p>${stock.description}</p>
+                    <div class="stock-info">
+                        <p><strong>Current Price:</strong> $${stock.price}</p>
+                        <p><strong>Yearly Change:</strong> ${stock.yearlyChange}</p>
+                        <p><strong>Dividend Yield:</strong> ${stock.dividendYield}</p>
+                        <p><strong>P/E Ratio:</strong> ${stock.peRatio}</p>
+                    </div>
+                `;
+                
+                card.appendChild(graphDiv);
+                stockGrid.appendChild(card);
+            });
+        }
+
+        // Create quiz
+        function createQuiz() {
+            const quizDiv = document.getElementById('quiz');
+            
+            questions.forEach((q, i) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                questionDiv.innerHTML = `
+                    <p><strong>Question ${i + 1}:</strong> ${q.question}</p>
+                    <div class="options">
+                        ${q.options.map((opt, j) => `
+                            <div class="option" onclick="selectOption(this, ${i}, ${j})">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                quizDiv.appendChild(questionDiv);
+            });
+        }
+
+        // Handle option selection
+        function selectOption(element, questionIndex, optionIndex) {
+            const questionDiv = element.parentElement;
+            questionDiv.querySelectorAll('.option').forEach(opt => {
+                opt.style.background = '#e9ecef';
+            });
+            element.style.background = '#b8daff';
+            questions[questionIndex].selected = optionIndex;
+        }
+
+        // Check answers
+        function checkAnswers() {
+            let score = 0;
+            questions.forEach((q, i) => {
+                if (q.selected === q.correct) score++;
+            });
+            
+            const scoreDiv = document.getElementById('score');
+            const percentage = (score / questions.length) * 100;
+            
+            scoreDiv.innerHTML = `
+                Your score: ${score} out of ${questions.length} (${percentage.toFixed(1)}%)<br>
+                ${getFeedback(percentage)}
+            `;
+            
+            scoreDiv.style.display = 'block';
+            scoreDiv.className = `result ${percentage >= 70 ? 'correct' : 'incorrect'}`;
+        }
+
+        // Get feedback based on score
+        function getFeedback(percentage) {
+            if (percentage >= 90) return "Excellent! You have a strong understanding of the stock market!";
+            if (percentage >= 70) return "Good job! You know the basics well.";
+            if (percentage >= 50) return "Not bad, but there's room for improvement.";
+            return "Keep learning! Review the stock information above and try again.";
+        }
+
+        // Initialize
+        createStockDisplay();
+        createQuiz();
+    </script>
+</body>
+</html>

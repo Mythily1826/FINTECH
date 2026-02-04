@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            color: #2c3e50;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.05;
+            animation: scroll-bg 60s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes scroll-bg {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            background: #ffffffd8;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2, h3 {
+            color: #1a237e;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            width: 80%;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            margin-top: 15px;
+            font-size: 16px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1565c0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        li {
+            padding: 5px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1565c0;
+            text-decoration: none;
+        }
+
+        #party-animation {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <h2>Enter Your Monthly Budget</h2>
+        <form method="POST" onsubmit="showAnimation()">
+            <input type="number" name="budget" placeholder="e.g. 30000" required>
+            <br>
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if result %}
+            <h3>🎉 Budget Breakdown:</h3>
+            <ul>
+                {% for key, value in result.items() %}
+                    {% if value is iterable and value is not string %}
+                        <li><strong>{{ key }}:</strong>
+                            <ul>
+                                {% for tip in value %}
+                                    <li>{{ tip }}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li><strong>{{ key }}:</strong> ₹{{ value }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div id="party-animation"></div>
+
+        <a href="/aibot">🤖 Chat with Finance Buddy</a>
+    </div>
+
+    <script>
+        function showAnimation() {
+            const animContainer = document.getElementById("party-animation");
+            animContainer.style.display = "block";
+            lottie.loadAnimation({
+                container: animContainer,
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: 'https://assets9.lottiefiles.com/packages/lf20_dyhmzngy.json'
+            });
+        }
+    </script>
+</body>
+</html>

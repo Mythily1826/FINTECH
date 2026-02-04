@@ -1,0 +1,38 @@
+[
+    {
+        "monthly_budget": 400000,
+        "needs": 0,
+        "wants": 0,
+        "timestamp": "2025-04-18 15:22:45"
+    },
+    {
+        "monthly_budget": 400000,
+        "needs": 0,
+        "wants": 0,
+        "timestamp": "2025-04-18 15:22:55"
+    },
+    {
+        "monthly_budget": 40000,
+        "needs": 0,
+        "wants": 0,
+        "timestamp": "2025-04-18 15:24:44"
+    },
+    {
+        "monthly_budget": 30000,
+        "needs": 0,
+        "wants": 0,
+        "timestamp": "2025-04-18 15:25:51"
+    },
+    {
+        "monthly_budget": 30000,
+        "needs": 0,
+        "wants": 0,
+        "timestamp": "2025-04-18 15:29:18"
+    },
+    {
+        "monthly_budget": 3000,
+        "needs": 0,
+        "wants": 0,
+        "timestamp": "2025-04-18 15:29:25"
+    }
+]
